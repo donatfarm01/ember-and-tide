@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ember &amp; Tide — a lane-duel card game</title>
+<link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+<main id="table" aria-label="Ember and Tide card duel">
+  <header id="topbar">
+    <div class="brand"><span class="brand-mark">◆</span> EMBER <em>&amp;</em> TIDE</div>
+    <div id="turn-banner">Turn 1 · Your move</div>
+    <div id="triangle" title="Suit triangle">
+      <span class="suit-ember">◆ Ember</span> beats <span class="suit-thorn">▲ Thorn</span> beats
+      <span class="suit-tide">● Tide</span> beats <span class="suit-ember">◆ Ember</span>
+    </div>
+  </header>
+
+  <section id="foe-row" class="duelist">
+    <div class="portrait foe-portrait" aria-hidden="true">♟</div>
+    <div class="duelist-meta">
+      <div class="duelist-name">The Warden <span id="foe-shield" class="shield-chip"></span></div>
+      <div class="hp-track"><div id="foe-hp-fill" class="hp-fill foe-fill"></div><span id="foe-hp-text" class="hp-text"></span></div>
+    </div>
+    <div id="foe-hand" class="foe-hand" aria-label="Opponent hand, face down"></div>
+    <div class="deck-chip" id="foe-deck"></div>
+  </section>
+
+  <section id="lanes" aria-label="Three battle lanes"></section>
+
+  <section id="player-row" class="duelist">
+    <div class="portrait player-portrait" aria-hidden="true">♞</div>
+    <div class="duelist-meta">
+      <div class="duelist-name">You <span id="player-shield" class="shield-chip"></span></div>
+      <div class="hp-track"><div id="player-hp-fill" class="hp-fill player-fill"></div><span id="player-hp-text" class="hp-text"></span></div>
+    </div>
+    <div id="energy" aria-label="Energy"></div>
+    <button id="end-turn" type="button">End Turn ⏎</button>
+  </section>
+
+  <section id="hand" aria-label="Your hand"></section>
+  <p id="hint">Click a card, then a lane — or keys 1–7 to pick, Q/W/E for lanes, Enter to end turn.</p>
+  <div id="log" aria-live="polite"></div>
+  <div id="floaters" aria-hidden="true"></div>
+
+  <section id="overlay" hidden>
+    <div id="overlay-card">
+      <div id="overlay-fan" aria-hidden="true"></div>
+      <h1 id="overlay-title">Ember &amp; Tide</h1>
+      <p id="overlay-text"></p>
+      <div id="overlay-rules"></div>
+      <button id="overlay-button" type="button">Start Duel</button>
+    </div>
+  </section>
+</main>
+<script type="module" src="./src/main.js"></script>
+</body>
+</html>
